@@ -118,3 +118,11 @@ gem "sidekiq", "~> 7.3"
 gem 'rexml', '>= 3.3.9'
 
 gem "concurrent-ruby", "~> 1.1.10"
+
+gem "faraday-cookie_jar", "~> 0.0.8"
+
+gem "faraday-follow_redirects", "~> 0.5.0"
+
+gem "nokogiri", "~> 1.19"
+
+gem "retryable", "~> 3.0"

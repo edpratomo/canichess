@@ -10,6 +10,9 @@ application.register("android-button", AndroidButtonController)
 import AndroidMenuController from "./android_menu_controller"
 application.register("android-menu", AndroidMenuController)
 
+import AutoscrollController from "./autoscroll_controller"
+application.register("autoscroll", AutoscrollController)
+
 import DatatableController from "./datatable_controller"
 application.register("datatable", DatatableController)
 

@@ -1,6 +1,10 @@
 require 'sidekiq/web'
 
 Rails.application.routes.draw do
+  get 'rasuites/index'
+  get 'rasuites/standings'
+  get 'rasuites', to: redirect('rasuites/index', status: 301)
+
   # Mount the Sidekiq Web UI
   authenticate :user do
     mount Sidekiq::Web => "/sidekiq"

@@ -1,0 +1,38 @@
+<div class="row mb-1">
+  <div class="col-12 d-flex align-items-center">
+    <div class="d-none d-lg-flex align-items-center justify-content-center" style="flex: 1; gap: 2rem;">
+      <div style="max-width: 160px; ">
+        <%= image_tag("logo-ccad-centennials.webp", alt: "CCAD Centennials", class: "d-block w-100") %>
+      </div>
+      <div style="max-width: 100px; ">
+        <%= image_tag(tournament.logo_url, alt: "Tournament Logo", class: "d-block w-100") %>
+      </div>
+      <div style="max-width: 80px; ">
+        <%= image_tag("logo-canichess-transparent.webp", alt: "Canichess Alumni", class: "d-block w-100") %>
+      </div>
+    </div>
+    <!-- Center: Logo and Title -->
+    <div class="d-flex align-items-center">
+      <h2><%= image_tag("logo-rasuites-simatupang.webp", alt: "Rà Suites", style: "max-width: 110px;") %></h2>
+      <div class="d-flex flex-column align-items-center ms-3 p-3">
+        <h2 class="mb-1 mt-2"><%= tournament.name %></h2>
+        <h5><%= title %></h5>
+      </div>
+    </div>
+    <div class="d-none d-lg-flex align-items-center justify-content-center" style="flex: 1; gap: 2rem;">
+      <div style="max-width: 100px; ">
+        <%= image_tag("logo-speed-management.webp", alt: "Speed Management Chess Organizer", class: "d-block w-100") %>
+      </div>
+
+      <div style="max-width: 80px; ">
+        <%= image_tag("logo-percasi.webp", alt: "", class: "d-block w-100") %>
+      </div>
+
+      <div style="max-width: 100px; ">
+        <%= image_tag("logo-fide.webp", alt: "FIDE", class: "d-block w-100") %>
+      </div>
+
+    </div>
+
+  </div>
+</div>

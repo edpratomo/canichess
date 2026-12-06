@@ -1,0 +1,43 @@
+<%= render 'header', tournament: @tournament, title: title %>
+<div class="row" data-autoscroll-delay-value="5000" data-autoscroll-scroll-speed-value="300" style="overflow-y: auto; max-height: 80vh;">
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-body p-0">
+        <%= render partial: 'standings_table', locals: { standings: @standings_1 } %>
+      </div>
+      <!-- /.card-body -->
+    </div>
+    <!-- /.card -->
+  </div>
+  <!-- /.col -->
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-body p-0">
+        <%= render partial: 'standings_table', locals: { standings: @standings_2 } %>
+      </div>
+      <!-- /.card-body -->
+    </div>
+    <!-- /.card -->
+  </div>
+  <!-- /.col -->
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-body p-0">
+        <%= render partial: 'standings_table', locals: { standings: @standings_3 } %>
+      </div>
+      <!-- /.card-body -->
+    </div>
+    <!-- /.card -->
+  </div>
+  <!-- /.col -->
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-body p-0">
+        <%= render partial: 'standings_table', locals: { standings: @standings_4 } %>
+      </div>
+      <!-- /.card-body -->
+    </div>
+    <!-- /.card -->
+  </div>
+  <!-- /.col -->
+</div>

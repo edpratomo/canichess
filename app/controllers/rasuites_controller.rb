@@ -1,0 +1,55 @@
+class RasuitesController < ApplicationController
+  skip_before_action :authenticate_user!
+
+  layout 'pairing-plain.html.erb'
+  before_action :set_current_links, only: [:index, :standings]
+
+  def index
+    if @current_links[:pairing]
+      boards = []
+      current_pairing_link = @current_links[:pairing][:href]
+      ChessResults.parse_pairings_table(current_pairing_link) do |pairing|
+        boards << pairing
+      end
+      half_of_boards = (boards.length.to_f / 2).ceil
+      @boards_1 = boards[0...half_of_boards]
+      @boards_2 = boards[half_of_boards..-1]
+      @round = @current_links[:pairing][:text]
+      render 'index', locals: { title: "Pairings for #{@round}" }
+    end
+
+  end
+
+  def standings
+    standings = []
+    round = @current_links[:ranking][:text]
+    #if false
+    if @current_links[:final_ranking]
+      ChessResults.parse_final_ranking(@current_links[:ranking][:href]) do |player|
+        standings << player
+      end
+      half_of_players = (standings.length.to_f / 2).ceil
+      @standings_1 = standings[0...half_of_players]
+      @standings_2 = standings[half_of_players..-1]
+      render 'final_standings', locals: { title: "Final Standings" }
+    else
+      ChessResults.parse_rankings_table(@current_links[:ranking][:href]) do |player|
+        standings << player
+      end
+      quarter_of_players = (standings.length.to_f / 4).ceil
+      @standings_1 = standings[0...quarter_of_players]
+      @standings_2 = standings[quarter_of_players...(quarter_of_players * 2)]
+      @standings_3 = standings[(quarter_of_players * 2)...(quarter_of_players * 3)]
+      @standings_4 = standings[(quarter_of_players * 3)..-1]
+      render 'standings', locals: { title: "Standings after #{round}" }
+    end
+  end
+
+  private
+
+  def set_current_links
+    @tournament = Tournament.find_by(name: "Rà Suites Canichess FIDE Rated")
+    starting_rank_link = ChessResults.ensure_lan_param(@tournament.cr_starting_rank_link)
+    @current_links = ChessResults.get_current_round_links(starting_rank_link)
+  end
+end

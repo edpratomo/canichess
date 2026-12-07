@@ -10,6 +10,10 @@ class RasuitesController < ApplicationController
       boards = []
       current_pairing_link = @current_links[:pairing][:href]
       ChessResults.parse_pairings_table(current_pairing_link) do |pairing|
+        if pairing[:black][:name] =~ /not paired/i or pairing[:white][:name] =~ /not paired/i
+          Rails.logger.info "Skipping pairing with unpaired player: #{pairing.inspect}"
+          next
+        end
         boards << pairing
       end
       half_of_boards = (boards.length.to_f / 2).ceil
@@ -59,7 +63,7 @@ class RasuitesController < ApplicationController
       standings = @standings_1 + @standings_2
       Rails.logger.info "Enqueueing PlayersTprJob with #{standings.length} standings"
       # start async job to retrieve TPRs
-      PlayersTprJob.perform_later(standings)
+      PlayersTprJob.set(wait: 3.seconds).perform_later(standings)
     end
   end
 end

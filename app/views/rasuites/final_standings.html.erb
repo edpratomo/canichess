@@ -1,8 +1,8 @@
 <%= render 'header', tournament: @tournament, title: title %>
-<div class="row" data-controller="tpr autoscroll" data-autoscroll-delay-value="6000" data-autoscroll-scroll-speed-value="200" style="overflow-y: auto; max-height: 84vh;">
+<div class="row" data-controller="tpr">
   <div class="col-md-6">
     <div class="card">
-      <div class="card-body p-0">
+      <div class="card-body p-0" data-controller="autoscroll" data-autoscroll-delay-value="6000" data-autoscroll-scroll-speed-value="200" style="overflow-y: auto; max-height: 82vh;">
         <%= render partial: 'final_standings_table', locals: { standings: @standings_1 } %>
       </div>
       <!-- /.card-body -->
@@ -12,7 +12,7 @@
   <!-- /.col -->
   <div class="col-md-6">
     <div class="card">
-      <div class="card-body p-0">
+      <div class="card-body p-0" data-controller="autoscroll" data-autoscroll-delay-value="6000" data-autoscroll-scroll-speed-value="200" style="overflow-y: auto; max-height: 82vh;">
         <%= render partial: 'final_standings_table', locals: { standings: @standings_2 } %>
       </div>
       <!-- /.card-body -->

@@ -9,7 +9,11 @@ export default class extends Controller {
       received: data => {
         // Update DOM
         console.log("stimulus received TPR:", data);
-        $('#tpr_' + data.standing_no).html(data.tpr);
+        if (data.tpr >= 1800) {
+          $('#tpr_' + data.standing_no).html('<span class="text-warning">' + data.tpr + '</span>');
+        } else {
+          $('#tpr_' + data.standing_no).html(data.tpr);
+        }
       }
     })
   }

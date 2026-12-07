@@ -3,6 +3,7 @@ class RasuitesController < ApplicationController
 
   layout 'pairing-plain.html.erb'
   before_action :set_current_links, only: [:index, :standings]
+  after_action :enqueue_tpr_job, only: [:standings]
 
   def index
     if @current_links[:pairing]
@@ -17,12 +18,12 @@ class RasuitesController < ApplicationController
       @round = @current_links[:pairing][:text]
       render 'index', locals: { title: "Pairings for #{@round}" }
     end
-
   end
 
   def standings
     standings = []
     round = @current_links[:ranking][:text]
+    Rails.logger.info "final_ranking value: #{@current_links[:final_ranking].inspect}"
     #if false
     if @current_links[:final_ranking]
       ChessResults.parse_final_ranking(@current_links[:ranking][:href]) do |player|
@@ -51,5 +52,14 @@ class RasuitesController < ApplicationController
     @tournament = Tournament.find_by(name: "Rà Suites Canichess FIDE Rated")
     starting_rank_link = ChessResults.ensure_lan_param(@tournament.cr_starting_rank_link)
     @current_links = ChessResults.get_current_round_links(starting_rank_link)
+  end
+
+  def enqueue_tpr_job
+    if @current_links[:final_ranking]
+      standings = @standings_1 + @standings_2
+      Rails.logger.info "Enqueueing PlayersTprJob with #{standings.length} standings"
+      # start async job to retrieve TPRs
+      PlayersTprJob.perform_later(standings)
+    end
   end
 end

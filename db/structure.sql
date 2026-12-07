@@ -1,3 +1,8 @@
+\restrict gtTYXypDjyU4uCz1gyep7vzXAqO6DK60hv1oOpLQsPWTL1bpouPKzQ5gB2KvaTS
+
+-- Dumped from database version 15.19 (Ubuntu 15.19-1.pgdg26.04+2)
+-- Dumped by pg_dump version 15.19 (Ubuntu 15.19-1.pgdg26.04+2)
+
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
@@ -1028,7 +1033,8 @@ CREATE TABLE public.tournaments (
     rated boolean DEFAULT false NOT NULL,
     max_walkover integer DEFAULT 1 NOT NULL,
     player_labels character varying[] DEFAULT '{}'::character varying[],
-    listed boolean DEFAULT false NOT NULL
+    listed boolean DEFAULT false NOT NULL,
+    cr_starting_rank_link text
 );
 
 
@@ -1862,6 +1868,8 @@ ALTER TABLE ONLY public.tournaments_players
 -- PostgreSQL database dump complete
 --
 
+\unrestrict gtTYXypDjyU4uCz1gyep7vzXAqO6DK60hv1oOpLQsPWTL1bpouPKzQ5gB2KvaTS
+
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
@@ -1941,6 +1949,7 @@ INSERT INTO "schema_migrations" (version) VALUES
 ('20260101225351'),
 ('20260103032410'),
 ('20260115092219'),
-('20260115123318');
+('20260115123318'),
+('20261205020235');
 
 

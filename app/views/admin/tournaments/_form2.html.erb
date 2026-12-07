@@ -36,6 +36,12 @@
         </div>
       </div>
       <div class="form-group row">
+        <%= form.label :cr_starting_rank_link, "Starting Rank URL", class: "col-sm-4 col-form-label" %>
+        <div class="col-sm-8">
+          <%= form.text_field :cr_starting_rank_link, class: "form-control", placeholder: "Link to the starting rank on chess-results.com" %>
+        </div>
+      </div>
+      <div class="form-group row">
         <div class="offset-sm-4 col-sm-8">
           <div class="form-check">
             <%= form.check_box :fp, class: "form-check-input" %>

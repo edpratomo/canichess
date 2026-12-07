@@ -251,7 +251,7 @@ class Admin::TournamentsController < ApplicationController
       #params.fetch(:tournament, {})
       params.require(:tournament).
              permit(:name, :fp, :logo, :players_file, :description, :location, :date, :rated,
-                    :max_walkover, :player_name, :player_id, :listed, 
+                    :cr_starting_rank_link, :max_walkover, :player_name, :player_id, :listed, 
                     :new_player_label, :delete_player_label,
                     player_names: [], player_ids: {}, group_ids: [], sponsor_ids: [])
     end

@@ -81,7 +81,8 @@ Rails.application.configure do
   config.active_record.dump_schema_after_migration = true
 
   # ActiveJob
-  config.active_job.queue_adapter = :inline
+  config.active_job.queue_adapter     = :sidekiq
+  config.active_job.queue_name_prefix = "canichess_development"
   config.active_job.verbose_enqueue_logs = true
 
   config.web_console.permissions = '192.168.0.0/16'

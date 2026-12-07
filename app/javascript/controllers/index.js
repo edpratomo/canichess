@@ -54,3 +54,6 @@ application.register("simul-score", SimulScoreController)
 
 import ToggleInputController from "./toggle_input_controller"
 application.register("toggle-input", ToggleInputController)
+
+import TprController from "./tpr_controller"
+application.register("tpr", TprController)

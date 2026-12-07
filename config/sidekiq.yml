@@ -1,3 +1,4 @@
 :queues:
   - default
   - canichess_production_default
+  - canichess_development_default

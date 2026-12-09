@@ -36,6 +36,11 @@ class RasuitesController < ApplicationController
       half_of_players = (standings.length.to_f / 2).ceil
       @standings_1 = standings[0...half_of_players]
       @standings_2 = standings[half_of_players..-1]
+      # make both tables of equal length
+      dummy_count = half_of_players - @standings_2.length
+      if dummy_count > 0
+        @standings_2 += Array.new(dummy_count) { {name: "\u00A0"} }
+      end
       render 'final_standings', locals: { title: "Final Standings" }
     else
       ChessResults.parse_rankings_table(@current_links[:ranking][:href]) do |player|

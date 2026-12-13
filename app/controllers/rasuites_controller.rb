@@ -19,6 +19,10 @@ class RasuitesController < ApplicationController
       half_of_boards = (boards.length.to_f / 2).ceil
       @boards_1 = boards[0...half_of_boards]
       @boards_2 = boards[half_of_boards..-1]
+      dummy_count = half_of_boards - @boards_2.length
+      if dummy_count > 0
+        @boards_2 += Array.new(dummy_count) { {white: {name: "\u00A0"}, black: {name: "\u00A0"} } }
+      end
       @round = @current_links[:pairing][:text]
       render 'index', locals: { title: "Pairings for #{@round}" }
     end
@@ -51,6 +55,10 @@ class RasuitesController < ApplicationController
       @standings_2 = standings[quarter_of_players...(quarter_of_players * 2)]
       @standings_3 = standings[(quarter_of_players * 2)...(quarter_of_players * 3)]
       @standings_4 = standings[(quarter_of_players * 3)..-1]
+      dummy_count = quarter_of_players - @standings_4.length
+      if dummy_count > 0
+        @standings_4 += Array.new(dummy_count) { {name: "\u00A0"} }
+      end
       render 'standings', locals: { title: "Standings after #{round}" }
     end
   end

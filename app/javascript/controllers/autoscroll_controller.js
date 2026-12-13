@@ -23,7 +23,7 @@ export default class extends Controller {
       await this.wait()
       if (!this.scrolling) break
 
-      await this.smoothScroll(this.element.scrollHeight)
+      await this.smoothScroll(this.element.scrollHeight - this.element.clientHeight)
       await this.wait()
       if (!this.scrolling) break
 

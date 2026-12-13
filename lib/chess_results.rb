@@ -94,11 +94,16 @@ module ChessResults
     table = doc.at_css('table.CRs1')
 
     cols = table.css('tr').first.css('th').map { |th| clean(th) }
+    fields = [:no, :sno, :name, :pts]
 
-    #pp cols
-    
     name_idx = cols.index('Name')
-    title_idx = name_idx - 1
+    sno_idx = cols.index('SNo')
+    title_idx = if name_idx - 1 == sno_idx
+      nil
+    else
+      name_idx - 1
+    end
+
     fed_idx = cols.index('FED')
     rtg_idx = cols.index('Rtg')
     pts_idx = cols.index('Pts.')
@@ -115,13 +120,13 @@ module ChessResults
 
       yield({
         no:    tds[0].text.to_i,
-        sno:   tds[1].text.to_i,
-        title: clean(tds[title_idx]),
+        sno:   tds[sno_idx].text.to_i,
+        title: title_idx ? clean(tds[title_idx]) : nil,
         name:  clean(link),
-        fed:   clean(tds[fed_idx]),
+        fed:   fed_idx ? clean(tds[fed_idx]) : nil,
         player_link:  link['href'],
         #tpr:  tpr,
-        rtg:  tds[rtg_idx].text.to_i,
+        rtg:  rtg_idx ? tds[rtg_idx].text.to_i : nil,
         pts:  tds[pts_idx].text.to_f,
         tb1:  tds[tb1_idx].text.to_i,
         tb2:  tds[tb2_idx].text.to_f,
@@ -139,24 +144,37 @@ module ChessResults
 
     cols = table.css('tr').first.css('th, td').map { |cell| clean(cell) }
 
+    fields = [:no, :sno, :name, :pts]
+
     name_idx = cols.index('Name')
     fed_idx = cols.index('FED')
-    title_idx = name_idx - 1
+    sno_idx = cols.index('SNo')
+    title_idx = if name_idx - 1 == sno_idx
+      nil
+    else
+      name_idx - 1
+    end
     rtg_idx = cols.index('Rtg')
     pts_idx = cols.index('Pts.')
 
+    fields.push(:title) if title_idx
+    fields.push(:fed) if fed_idx
+    fields.push(:rtg) if rtg_idx
+    
     rankings = table.css('tr').drop(1).map do |tr|
       tds = tr.css('td')
       yield({
         no:    tds[0].text.to_i,
-        sno:   tds[1].text.to_i,
+        sno:   tds[sno_idx].text.to_i,
         name:  clean(tds[name_idx]),
-        title: clean(tds[title_idx]),
-        fed:   clean(tds[fed_idx]),
-        rtg:   tds[rtg_idx].text.to_i,
+        title: title_idx ? clean(tds[title_idx]) : nil,
+        fed:   fed_idx ? clean(tds[fed_idx]) : nil,
+        rtg:   rtg_idx ? tds[rtg_idx].text.to_i : nil,
         pts:   tds[pts_idx].text.to_f
       }) if block_given?
     end
+
+    return fields
   end
 
   def self.parse_pairings_table link
@@ -167,20 +185,50 @@ module ChessResults
 
     cols = table.css('tr').first.css('th, td').map { |cell| clean(cell) }
     #pp cols
-    
+
+    # optional cols: Rtg, title, fed
+    fields = [:bo, :white, :black, :result, :white_pts, :black_pts]
     board_idx = cols.index('Bo.')
     result_idx = cols.index('Result')
     white_idx = cols.index('White')
-    white_rtg_idx = white_idx + 1
-    white_pts_idx = white_idx + 2
-    white_title_idx = white_idx - 1   
-    white_fed_idx = white_idx - 2
-
+    white_pts_idx = cols.index('Pts.')
+    black_pts_idx = cols.each_index.select { |i| cols[i] == 'Pts.' }.last
     black_idx = cols.index('Black')
-    black_rtg_idx = black_idx + 1
-    black_pts_idx = black_idx - 2
-    black_title_idx = black_idx - 1   
-    black_fed_idx = black_idx + 2
+
+    white_rtg_idx = cols.index('Rtg')
+    black_rtg_idx = if white_rtg_idx
+      cols.each_index.select { |i| cols[i] == 'Rtg' }.last
+    end
+    if white_rtg_idx
+      fields.push(:white_rtg, :black_rtg)
+    end
+
+    # infer fed indexes
+    black_fed_idx = if black_idx + 2 >= cols.size
+      nil
+    else
+      black_idx + 2
+    end
+    white_fed_idx = if black_fed_idx
+      board_idx + 1
+    end
+    if black_fed_idx
+      fields.push(:white_fed, :black_fed)
+    end
+
+    # infer title indexes
+    #pp [board_idx, white_fed_idx, white_idx, white_idx - 1]
+    white_title_idx = if [board_idx, white_fed_idx].any?(white_idx - 1)
+      nil
+    else
+      white_idx - 1
+    end
+    black_title_idx = if white_title_idx
+      black_idx - 1
+    end
+    if white_title_idx
+      fields.push(:white_title, :black_title)
+    end
 
     boards = table.css('tr').drop(1).map do |tr|
       tds = tr.css('td')
@@ -189,22 +237,23 @@ module ChessResults
         bo:    tds[board_idx].text.to_i,
         white: {
           name: clean(tds[white_idx]),
-          rtg: tds[white_rtg_idx].text.to_i,
+          rtg: white_rtg_idx ? tds[white_rtg_idx].text.to_i : nil,
           pts: tds[white_pts_idx].text.to_f,
-          title: clean(tds[white_title_idx]),
-          fed: tds[white_fed_idx].at_css('div')&.[]('class').to_s.delete_prefix('tn_')
+          title: white_title_idx ? clean(tds[white_title_idx]) : nil,
+          fed:  white_fed_idx ? tds[white_fed_idx].at_css('div')&.[]('class').to_s.delete_prefix('tn_') : nil
         },
         black: {
           name: clean(tds[black_idx]),
-          rtg: tds[black_rtg_idx].text.to_i,
+          rtg: black_rtg_idx ? tds[black_rtg_idx].text.to_i : nil,
           pts: tds[black_pts_idx].text.to_f,
-          title: clean(tds[black_title_idx]),
-          fed: tds[black_fed_idx].at_css('div')&.[]('class').to_s.delete_prefix('tn_')
+          title: black_title_idx ? clean(tds[black_title_idx]) : nil,
+          fed: black_fed_idx ? tds[black_fed_idx].at_css('div')&.[]('class').to_s.delete_prefix('tn_') : nil
         },
         result: clean(tds[result_idx])
       }) if block_given?
     end
 
+    return fields
   end
 
   def self.row_links(doc, label)

@@ -15,10 +15,10 @@
                 <td style="text-align:right;"><%= board[:bo] %></td>
                 <td><%= board[:white][:name] %>
                   <% if board[:white][:title] and not board[:white][:title].empty? %>
-                    <span class="badge bg-lightblue" style="padding: .1em .3em;"><small style="font-size: 75%;"><%= board[:white][:title] %></small></span>
+                    <span class="badge bg-lightblue" style="display: inline-flex; align-items: center; padding: .25em .4em; line-height: 1; font-size: 50%; vertical-align: middle;"><%= board[:white][:title] %></span>
                   <% end %>
                   <% if board[:white][:rtg] %>
-                    <span style="padding-right: 10px;" class="text-warning"><small style="font-size: 75%;"><%= board[:white][:rtg] %></small></span>
+                    <span style="padding-right: 10px;" class="text-warning"><small style="font-size: 60%;"><%= board[:white][:rtg] %></small></span>
                   <% end %>
                 </td>
                 <td class="small-cell" style="text-align:center;"><%= board[:white][:pts] %></td>
@@ -26,10 +26,10 @@
                 <td class="small-cell" style="text-align:center;"><%= board[:black][:pts] %></td>
                 <td><%= board[:black][:name] %>
                   <% if board[:black][:title] and not board[:black][:title].empty? %>
-                    <span class="badge bg-lightblue" style="padding: .1em .3em;"><small style="font-size: 75%;"><%= board[:black][:title] %></small></span>
+                    <span class="badge bg-lightblue" style="display: inline-flex; align-items: center; padding: .25em .4em; line-height: 1; font-size: 50%; vertical-align: middle;"><%= board[:black][:title] %></span>
                   <% end %>
                   <% if board[:black][:rtg] %>
-                    <span style="padding-right: 10px;" class="text-warning"><small style="font-size: 75%;"><%= board[:black][:rtg] %></small></span>
+                    <span style="padding-right: 10px;" class="text-warning"><small style="font-size: 60%;"><%= board[:black][:rtg] %></small></span>
                   <% end %>
                 </td>
               </tr>

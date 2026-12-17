@@ -37,6 +37,9 @@ application.register("new-player-names", NewPlayerNamesController)
 import OtherFieldController from "./other_field_controller"
 application.register("other-field", OtherFieldController)
 
+import PairingResultController from "./pairing_result_controller"
+application.register("pairing-result", PairingResultController)
+
 import PlayersFilenameController from "./players_filename_controller"
 application.register("players-filename", PlayersFilenameController)
 

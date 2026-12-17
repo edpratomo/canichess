@@ -22,7 +22,7 @@
                   <% end %>
                 </td>
                 <td class="small-cell" style="text-align:center;"><%= board[:white][:pts] %></td>
-                <td class="small-cell" style="text-align:center;"><%= board[:result] %></td>
+                <td <% if board[:bo] %>id="pairing_result_<%= board[:bo] %>"<% end %> class="small-cell" style="text-align:center;"><%= board[:result] %></td>
                 <td class="small-cell" style="text-align:center;"><%= board[:black][:pts] %></td>
                 <td><%= board[:black][:name] %>
                   <% if board[:black][:title] and not board[:black][:title].empty? %>

@@ -3,6 +3,7 @@ class RasuitesController < ApplicationController
 
   layout 'pairing-plain.html.erb'
   before_action :set_current_links, only: [:index, :standings]
+  after_action :enqueue_pairing_result_job, only: [:index]
   after_action :enqueue_tpr_job, only: [:standings]
 
   def index
@@ -24,7 +25,10 @@ class RasuitesController < ApplicationController
         @boards_2 += Array.new(dummy_count) { {white: {name: "\u00A0"}, black: {name: "\u00A0"} } }
       end
       @round = @current_links[:pairing][:text]
+      @is_completed = boards.all? { |pairing| !pairing[:result].empty? }
       render 'index', locals: { title: "Pairings for #{@round}" }
+    else
+      render 'no_pairings', locals: { title: "Pairings" }
     end
   end
 
@@ -77,6 +81,17 @@ class RasuitesController < ApplicationController
       Rails.logger.info "Enqueueing PlayersTprJob with #{standings.length} standings"
       # start async job to retrieve TPRs
       PlayersTprJob.set(wait: 3.seconds).perform_later(standings)
+    end
+  end
+
+  def enqueue_pairing_result_job
+    if @current_links[:pairing]
+      return if @is_completed
+      round = @current_links[:pairing][:text]
+      current_pairing_link = @current_links[:pairing][:href]
+      expires_at = Time.current + 135.minutes 
+      Rails.logger.info "Enqueueing PairingResultJob for #{round} with expiration at #{expires_at}"
+      PairingResultJob.set(wait: 3.seconds).perform_later(round, current_pairing_link, expires_at)
     end
   end
 end

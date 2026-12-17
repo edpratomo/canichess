@@ -285,7 +285,7 @@ module ChessResults
 
     #pp pairings
     #pp rankings
-    is_final_ranking = if Regexp.new('Rd\.\d+/(\d+)').match?(pairings.last[:text])
+    is_final_ranking = if pairings.last and Regexp.new('Rd\.\d+/(\d+)').match?(pairings.last[:text])
       $1.to_i == rankings.last[:text].to_i
     end
     

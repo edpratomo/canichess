@@ -2,7 +2,10 @@ class PairingResultJob < ApplicationJob
   queue_as :default
 
   def perform(round, current_pairing_link, expires_at)
-    return if Time.current >= expires_at
+    if Time.current >= expires_at
+      Rails.logger.info "PairingResultJob: Job for #{round} have expired."
+      return
+    end
 
     Rails.logger.info "PairingResultJob: Starting job to update results for pairings for #{round}"
 

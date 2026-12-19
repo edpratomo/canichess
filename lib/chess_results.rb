@@ -127,11 +127,11 @@ module ChessResults
         player_link:  link['href'],
         #tpr:  tpr,
         rtg:  rtg_idx ? tds[rtg_idx].text.to_i : nil,
-        pts:  tds[pts_idx].text.to_f,
+        pts:  tds[pts_idx].text.sub(',', '.').to_f,
         tb1:  tds[tb1_idx].text.to_i,
-        tb2:  tds[tb2_idx].text.to_f,
-        tb3:  tds[tb3_idx].text.to_f,
-        tb4:  tds[tb4_idx].text.to_f,
+        tb2:  tds[tb2_idx].text.sub(',', '.').to_f,
+        tb3:  tds[tb3_idx].text.sub(',', '.').to_f,
+        tb4:  tds[tb4_idx].text.sub(',', '.').to_f,
         tb5:  tds[tb5_idx].text.to_i,
       }) if block_given?
     end
@@ -170,7 +170,7 @@ module ChessResults
         title: title_idx ? clean(tds[title_idx]) : nil,
         fed:   fed_idx ? clean(tds[fed_idx]) : nil,
         rtg:   rtg_idx ? tds[rtg_idx].text.to_i : nil,
-        pts:   tds[pts_idx].text.to_f
+        pts:   tds[pts_idx].text.sub(',', '.').to_f
       }) if block_given?
     end
 
